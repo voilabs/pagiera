@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteNav } from "@/components/landing/site-nav";
 import { Logo } from "@/components/site/marks";
+import { VoiLabsBar, VoiLabsMade } from "@/components/site/voilabs-bar";
 import { fontVariables } from "@/lib/fonts";
 import { LANDING, type Locale } from "@/lib/landing-copy";
 import { localizedHref } from "@/lib/urls";
@@ -25,6 +26,7 @@ export function SiteShell({
       <a className="skip-link" href="#main">
         {tr ? "İçeriğe geç" : "Skip to content"}
       </a>
+      <VoiLabsBar current="pagiera" locale={locale} />
       <div className="paper nav-shell">
         <div className="rails">
           <SiteNav menu={t.menu} locale={locale} cta={t.cta} />
@@ -48,6 +50,9 @@ export function SiteShell({
                 ))}
               </nav>
             ))}
+          </div>
+          <div className="footer-made">
+            <VoiLabsMade locale={locale} light />
           </div>
           <div className="footer-bottom">
             <span>{t.legal}</span>

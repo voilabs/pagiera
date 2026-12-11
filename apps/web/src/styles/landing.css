@@ -198,32 +198,9 @@
   font-size: 16px;
   letter-spacing: -0.02em;
 }
-/* Endorsed lockup: "Pagiera" with a quiet "by VoiLabs" set under it. */
 .landing .lp-brand-group {
-  display: inline-grid;
-  justify-items: start;
-  row-gap: 4px;
-}
-.landing .lp-maker {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-left: 31px;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1;
-  opacity: 0.5;
-  transition: opacity 0.2s ease;
-}
-.landing .lp-maker:hover,
-.landing .lp-maker:focus-visible {
-  opacity: 1;
-}
-.landing .lp-maker-mark {
-  width: 41px;
-  height: 10px;
-  background: currentColor;
-  mask: url("/voilabs-wordmark.png") left center / contain no-repeat;
 }
 .landing .lp-nav-end {
   display: flex;
@@ -1571,4 +1548,178 @@
   .landing .footer-bottom {
     flex-direction: column;
   }
+}
+
+/* VoiLabs family bar: one tab per VoiLabs product, read from
+ * voilabs.com/api/products. The active tab takes the product's brand colour. */
+.vl-bar {
+  position: relative;
+  z-index: 70;
+  background: #ffffff;
+  border-bottom: 3px solid var(--vl-accent, #111111);
+  color: #1f2023;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+.vl-bar-inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  max-width: var(--vl-bar-max, 1440px);
+  height: 46px;
+  margin: 0 auto;
+  padding: 0 var(--vl-bar-pad, 24px);
+}
+.vl-bar-home {
+  display: flex;
+  flex: none;
+  align-self: center;
+  padding-right: 16px;
+  border-right: 1px solid #e6e6ea;
+}
+.vl-bar-home img {
+  display: block;
+  width: auto;
+  height: 17px;
+}
+.vl-bar-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vl-bar-tabs::-webkit-scrollbar {
+  display: none;
+}
+.vl-tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 37px;
+  padding: 0 14px;
+  border-radius: 10px 10px 0 0;
+  color: #62636b;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.vl-tab img,
+.vl-tab-dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  object-fit: contain;
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+.vl-tab img {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+.vl-tab:hover {
+  background: #f3f3f5;
+  color: #111111;
+}
+.vl-tab:hover img {
+  filter: none;
+  opacity: 1;
+}
+.vl-tab[aria-current="page"] {
+  background: var(--vl-accent, #111111);
+  color: var(--vl-accent-ink, #ffffff);
+}
+.vl-tab[aria-current="page"] img {
+  filter: none;
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85);
+}
+.vl-tab:focus-visible,
+.vl-bar-home:focus-visible,
+.vl-bar-all:focus-visible {
+  outline: 2px solid var(--vl-accent, #111111);
+  outline-offset: 2px;
+}
+.vl-bar-all {
+  display: flex;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 13px;
+  border: 1px solid #e3e3e8;
+  border-radius: 999px;
+  color: #1f2023;
+  font-size: 12.5px;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.vl-bar-all:hover {
+  border-color: #c9c9d1;
+  background: #fafafa;
+}
+@media (max-width: 720px) {
+  .vl-bar-all {
+    display: none;
+  }
+  .vl-bar-inner {
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .vl-bar-home {
+    padding-right: 10px;
+  }
+  .vl-tab {
+    padding: 0 11px;
+  }
+}
+
+/* "A VoiLabs product." line in each footer. */
+.vl-made {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.vl-made img {
+  display: block;
+  width: auto;
+  height: 24px;
+}
+.vl-made:hover {
+  opacity: 0.75;
+}
+.landing .vl-bar {
+  --vl-bar-max: calc(var(--rail) + 2px);
+  --vl-bar-pad: 20px;
+}
+.landing .footer-made {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+  padding: 30px 28px;
+  border-top: 1px solid var(--night-line);
+  color: #f4f1ea;
+}
+.landing .footer-made + .footer-bottom {
+  margin-top: 0;
 }

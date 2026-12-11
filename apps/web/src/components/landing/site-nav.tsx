@@ -132,16 +132,6 @@ export function SiteNav({
           <img src="/logo.png" alt="" width={22} height={22} className="logo" />
           Pagiera
         </a>
-        <a
-          className="lp-maker"
-          href="https://voilabs.com"
-          title={tr ? "Bir VoiLabs ürünü" : "A VoiLabs product"}
-        >
-          {tr ? "" : "by"}
-          <span className="lp-maker-mark" aria-hidden="true" />
-          <span className="sr-only">VoiLabs</span>
-          {tr ? "ürünü" : ""}
-        </a>
       </div>
 
       <div className="lp-nav-end">
