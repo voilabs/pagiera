@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * VoiLabs family bar: a tab for every VoiLabs product, above the site nav.
@@ -54,9 +54,14 @@ const FALLBACK: FamilyProduct[] = [
 ];
 
 function withCurrent(list: FamilyProduct[], current: string) {
-  if (list.some((p) => p.slug === current)) return list;
+  // A product with no uploaded logo keeps the one bundled with this site.
+  const withLogos = list.map((p) => ({
+    ...p,
+    logo: p.logo ?? FALLBACK.find((f) => f.slug === p.slug)?.logo ?? null,
+  }));
+  if (withLogos.some((p) => p.slug === current)) return withLogos;
   const own = FALLBACK.find((p) => p.slug === current);
-  return own ? [own, ...list] : list;
+  return own ? [own, ...withLogos] : withLogos;
 }
 
 export function VoiLabsBar({
@@ -94,15 +99,23 @@ export function VoiLabsBar({
     return () => ctrl.abort();
   }, [current]);
 
-  const active = products.find((p) => p.slug === current);
+  // On narrow screens the tabs scroll sideways: keep this site's tab in view.
+  const tabsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = tabsRef.current;
+    const here = nav?.querySelector('[aria-current="page"]');
+    if (!nav || !here || products.length < 2) return;
+    const a = here.getBoundingClientRect();
+    const n = nav.getBoundingClientRect();
+    if (a.left < n.left || a.right > n.right) {
+      nav.scrollLeft += a.left - n.left - 8;
+    }
+  }, [products]);
+
   const tr = locale.toLowerCase().startsWith("tr");
-  const style = {
-    "--vl-accent": active?.color ?? "#111111",
-    "--vl-accent-ink": active?.colorInk ?? "#ffffff",
-  } as CSSProperties;
 
   return (
-    <div className="vl-bar" style={style}>
+    <div className="vl-bar">
       <div className="vl-bar-inner">
         <a className="vl-bar-home" href={VOILABS}>
           {/* biome-ignore lint/performance/noImgElement: tiny static logo */}
@@ -114,6 +127,7 @@ export function VoiLabsBar({
           />
         </a>
         <nav
+          ref={tabsRef}
           className="vl-bar-tabs"
           aria-label={tr ? "VoiLabs ürünleri" : "VoiLabs products"}
         >
@@ -126,16 +140,14 @@ export function VoiLabsBar({
                 href={here ? "/" : p.url}
                 aria-current={here ? "page" : undefined}
               >
-                {p.logo ? (
-                  // biome-ignore lint/performance/noImgElement: remote product logo
-                  <img src={p.logo} alt="" width={18} height={18} />
-                ) : (
-                  <span
-                    className="vl-tab-dot"
-                    style={{ background: p.color }}
-                    aria-hidden="true"
-                  />
-                )}
+                <span className="vl-tab-logo" aria-hidden="true">
+                  {p.logo ? (
+                    // biome-ignore lint/performance/noImgElement: remote product logo
+                    <img src={p.logo} alt="" width={16} height={16} />
+                  ) : (
+                    <b>{p.name[0]}</b>
+                  )}
+                </span>
                 {p.name}
               </a>
             );
