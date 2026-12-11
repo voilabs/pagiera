@@ -198,6 +198,33 @@
   font-size: 16px;
   letter-spacing: -0.02em;
 }
+/* Endorsed lockup: "Pagiera" with a quiet "by VoiLabs" set under it. */
+.landing .lp-brand-group {
+  display: inline-grid;
+  justify-items: start;
+  row-gap: 4px;
+}
+.landing .lp-maker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 31px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+.landing .lp-maker:hover,
+.landing .lp-maker:focus-visible {
+  opacity: 1;
+}
+.landing .lp-maker-mark {
+  width: 41px;
+  height: 10px;
+  background: currentColor;
+  mask: url("/voilabs-wordmark.png") left center / contain no-repeat;
+}
 .landing .lp-nav-end {
   display: flex;
   align-items: center;
@@ -1434,7 +1461,8 @@
   .landing .lp-nav .lp-cta {
     display: none;
   }
-  .landing .lp-brand {
+  .landing .lp-brand,
+  .landing .lp-brand-group {
     order: -1;
   }
   .landing .lp-burger {

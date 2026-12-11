@@ -126,11 +126,23 @@ export function SiteNav({
         ))}
       </nav>
 
-      <a className="lp-brand" href={href("/")}>
-        {/* biome-ignore lint/performance/noImgElement: small static logo */}
-        <img src="/logo.png" alt="" width={22} height={22} className="logo" />
-        Pagiera
-      </a>
+      <div className="lp-brand-group">
+        <a className="lp-brand" href={href("/")}>
+          {/* biome-ignore lint/performance/noImgElement: small static logo */}
+          <img src="/logo.png" alt="" width={22} height={22} className="logo" />
+          Pagiera
+        </a>
+        <a
+          className="lp-maker"
+          href="https://voilabs.com"
+          title={tr ? "Bir VoiLabs ürünü" : "A VoiLabs product"}
+        >
+          {tr ? "" : "by"}
+          <span className="lp-maker-mark" aria-hidden="true" />
+          <span className="sr-only">VoiLabs</span>
+          {tr ? "ürünü" : ""}
+        </a>
+      </div>
 
       <div className="lp-nav-end">
         <div className="lp-lang">
