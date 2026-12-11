@@ -201,6 +201,7 @@
 .landing .lp-brand-group {
   display: inline-flex;
   align-items: center;
+  gap: 14px;
 }
 .landing .lp-nav-end {
   display: flex;
@@ -1442,6 +1443,9 @@
   .landing .lp-brand-group {
     order: -1;
   }
+  .landing .lp-brand-group .lp-brand {
+    order: 0;
+  }
   .landing .lp-burger {
     display: grid;
   }
@@ -1550,167 +1554,49 @@
   }
 }
 
-/* VoiLabs family bar: one tab per VoiLabs product, read from
- * voilabs.com/api/products. Neutral on purpose: it looks the same on every
- * product site, and each logo sits on a white tile so any logo reads. */
-.vl-bar {
-  position: relative;
-  z-index: 70;
-  background: #f7f7f8;
-  border-bottom: 1px solid #e6e6ea;
-  color: #18181b;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-  -webkit-font-smoothing: antialiased;
-}
-.vl-bar-inner {
-  display: flex;
-  align-items: stretch;
-  gap: 18px;
-  max-width: var(--vl-bar-max, 1440px);
-  height: 44px;
-  margin: 0 auto;
-  padding: 0 var(--vl-bar-pad, 24px);
-}
-.vl-bar-home {
-  display: flex;
+/* VoiLabs parent lockup in the nav: "VOILABS | Product". */
+.vl-parent {
+  display: inline-flex;
   flex: none;
   align-items: center;
-  padding-right: 18px;
-  border-right: 1px solid #e6e6ea;
-  margin: 10px 0;
+  color: inherit;
+  transition: opacity 0.2s ease;
 }
-.vl-bar-home img {
+.vl-parent:hover {
+  opacity: 0.65;
+}
+.vl-parent:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.vl-parent-word {
   display: block;
-  width: auto;
-  height: 16px;
+  width: 70px;
+  height: 17px;
+  background: currentColor;
+  mask: url("/voilabs-family/voilabs.png") left center / contain no-repeat;
 }
-.vl-bar-tabs {
-  display: flex;
-  align-items: stretch;
-  gap: 4px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.vl-bar-tabs::-webkit-scrollbar {
+.vl-parent-mark {
   display: none;
+  width: 19px;
+  height: 18px;
+  background: currentColor;
+  mask: url("/voilabs-family/voilabs-mark.png") center / contain no-repeat;
 }
-.vl-tab {
-  position: relative;
-  display: flex;
+.vl-divider {
   flex: none;
-  align-items: center;
-  gap: 8px;
-  padding: 0 10px;
-  color: #71717a;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-.vl-tab::after {
-  content: "";
-  position: absolute;
-  right: 10px;
-  bottom: -1px;
-  left: 10px;
-  height: 2px;
-  border-radius: 2px 2px 0 0;
-  background: #18181b;
-  transform: scaleX(0);
-  transition: transform 0.25s ease;
-}
-.vl-tab-logo {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 22px;
+  width: 1px;
   height: 22px;
-  border: 1px solid #e4e4e7;
-  border-radius: 6px;
-  background: #ffffff;
-  overflow: hidden;
+  background: currentColor;
+  opacity: 0.2;
 }
-.vl-tab-logo img {
-  display: block;
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.7;
-  transition:
-    filter 0.2s ease,
-    opacity 0.2s ease;
-}
-.vl-tab-logo b {
-  color: #52525b;
-  font-size: 11px;
-  font-weight: 600;
-}
-.vl-tab:hover {
-  color: #18181b;
-}
-.vl-tab:hover .vl-tab-logo img,
-.vl-tab[aria-current="page"] .vl-tab-logo img {
-  filter: none;
-  opacity: 1;
-}
-.vl-tab[aria-current="page"] {
-  color: #18181b;
-  font-weight: 600;
-}
-.vl-tab[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-.vl-tab:focus-visible,
-.vl-bar-home:focus-visible,
-.vl-bar-all:focus-visible {
-  outline: 2px solid #18181b;
-  outline-offset: -2px;
-  border-radius: 6px;
-}
-.vl-bar-all {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  color: #52525b;
-  font-size: 12.5px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-.vl-bar-all:hover {
-  color: #18181b;
-}
-@media (max-width: 720px) {
-  .vl-bar-all {
+@media (max-width: 560px) {
+  .vl-parent-word {
     display: none;
   }
-  .vl-bar-tabs {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 14px,
-      #000 calc(100% - 14px),
-      transparent
-    );
-  }
-  .vl-bar-inner {
-    gap: 8px;
-    padding: 0 12px;
-  }
-  .vl-bar-home {
-    padding-right: 10px;
-  }
-  .vl-tab {
-    padding: 0 8px;
-  }
-  .vl-tab::after {
-    right: 8px;
-    left: 8px;
+  .vl-parent-mark {
+    display: block;
   }
 }
 
@@ -1733,10 +1619,6 @@
 }
 .vl-made:hover {
   opacity: 0.75;
-}
-.landing .vl-bar {
-  --vl-bar-max: calc(var(--rail) + 2px);
-  --vl-bar-pad: 20px;
 }
 .landing .footer-made {
   display: flex;

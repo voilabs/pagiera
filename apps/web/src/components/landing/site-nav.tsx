@@ -24,6 +24,7 @@ import {
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SketchBook, SketchMotion } from "@/components/landing/visuals";
+import { VoiLabsParent } from "@/components/site/voilabs-bar";
 import type { Locale, MenuIcon, NavCopy } from "@/lib/landing-copy";
 import { localizedHref } from "@/lib/urls";
 
@@ -127,6 +128,7 @@ export function SiteNav({
       </nav>
 
       <div className="lp-brand-group">
+        <VoiLabsParent />
         <a className="lp-brand" href={href("/")}>
           {/* biome-ignore lint/performance/noImgElement: small static logo */}
           <img src="/logo.png" alt="" width={22} height={22} className="logo" />
